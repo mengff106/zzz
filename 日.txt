@@ -1,1 +1,0 @@
-anytls=69.63.214.118:31739, password=ec2070f7-407a-4b6a-9241-6805539ef817, over-tls=true, tls-verification=false, tls-host=www.bing.com, fast-open=false, udp-relay=true, tag=美国DMIT
