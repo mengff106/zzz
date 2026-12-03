@@ -1,0 +1,4 @@
+shadowsocks=211.23.97.148:2377, method=chacha20-ietf-poly1305, password=t0srmdxrm3xyjnvqz9ewlxb2myq7rjuv, obfs=tls, obfs-host=7ae2fc2.default.nintendo.jp:142986, fast-open=false, udp-relay=true, tag=台湾
+shadowsocks=134.195.101.80:2377, method=chacha20-ietf-poly1305, password=t0srmdxrm3xyjnvqz9ewlxb2myq7rjuv, obfs=tls, obfs-host=7ae2fc2.default.nintendo.jp:142986, fast-open=false, udp-relay=true, tag=美国
+shadowsocks=13.159.19.79:2377, method=chacha20-ietf-poly1305, password=t0srmdxrm3xyjnvqz9ewlxb2myq7rjuv, obfs=tls, obfs-host=9166cf4.default.microsoft.ch:39568, fast-open=false, udp-relay=true, tag=日本
+shadowsocks=18.139.163.18:2377, method=chacha20-ietf-poly1305, password=t0srmdxrm3xyjnvqz9ewlxb2myq7rjuv, obfs=tls, obfs-host=9166cf4.default.microsoft.ch:39568, fast-open=false, udp-relay=true, tag=新加坡
