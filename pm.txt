@@ -1,0 +1,1 @@
+trojan=7.jp.tkisnnn.pp.ua:41739, password=3d1f7200-2957-4f0b-8cba-c4de100f7bb5, over-tls=true, tls-verification=true, tls-host=7.jp.tkisnnn.pp.ua, fast-open=false, udp-relay=false, tag=6f644c35-Trojan_TCP
