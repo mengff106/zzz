@@ -1,0 +1,35 @@
+// Quantumult X · event-interaction · 节点多站实测
+// 每站一个 HTTPS 请求，不读取或切换策略组，不使用账户信息。
+(function () {
+  const title = '节点多站实测';
+  const policy = typeof $environment !== 'undefined' && $environment.params;
+  if (typeof policy !== 'string' || !policy.trim()) {
+    $done({title, message: '请开启圈 X 后，长按一个节点并点「节点多站实测」。'});
+    return;
+  }
+  const sites = [
+    ['Google', 'https://www.google.com/generate_204', 204],
+    ['GitHub', 'https://github.com/robots.txt', 200, /user-agent\s*:/i],
+    ['YouTube', 'https://www.youtube.com/generate_204', 204],
+    ['Telegram Web', 'https://web.telegram.org/k/', 200, /<title[^>]*>\s*Telegram Web\s*<\/title>/i]
+  ];
+  async function probe(site) {
+    const start = Date.now();
+    let timer, label;
+    try {
+      const req = $task.fetch({url:site[1], method:'GET', headers:{'Cache-Control':'no-cache'}, opts:{policy:policy,redirection:false}});
+      const res = await Promise.race([req, new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('timeout')), 8000);
+      })]);
+      const code = Number(res.statusCode || res.status || 0);
+      if (code !== site[2]) label = code ? '⚠️ HTTP ' + code : '⚠️ 无状态码';
+      else if (site[3] && !site[3].test(res.body || '')) label = '⚠️ 内容异常';
+      else label = '✅ 正常';
+    } catch (e) {
+      const msg = String(e && (e.error || e.message) || e);
+      label = /timeout|timed out|超时/i.test(msg) ? '⏱ 超时' : '❌ 请求失败';
+    } finally { if (timer !== undefined) clearTimeout(timer); }
+    return site[0] + '：' + label + ' · ' + (Date.now() - start) + ' ms';
+  }
+  Promise.all(sites.map(probe)).then(rows => $done({title, message:'节点：' + policy + '\n\n' + rows.join('\n') + '\n\n单次 HTTPS 请求耗时，非 Ping 或下载速度。'}), () => $done({title, message:'检测未完成，请重试。'}));
+})();
