@@ -1,1 +1,0 @@
-anytls=gia0620.aiia.work:7679, password=31dcf7a1-9b91-4a05-bb22-61bf4bea9860, over-tls=true, tls-verification=false, tls-host=gia0620.aiia.work, fast-open=false, udp-relay=true, tag=US | Woo LA2
