@@ -1,1 +1,0 @@
-vless=43.159.7.40:443, method=none, password=d65700f9-cac0-4178-8464-0e151e8c10ff, obfs=over-tls, obfs-host=media-hkg-relay.appcli.net, tls-verification=false, reality-base64-pubkey=9fipKZKuS48mm-xNzPjROF3RX7zHU6frSZUGOEc6OR4, reality-hex-shortid=8341, vless-flow=xtls-rprx-vision, fast-open=false, udp-relay=false, tag=HK香港
